@@ -68,3 +68,69 @@ Update title and description:
 ```shell
 curl --header "Content-Type: application/json" --request PUT --data '{"id":4,"name":"New coffee","description":"Great croissants","type":"CAFE","campus":"ALTSTADT","street":"Hauptstraße","houseNumber":"95","postalCode":69117,"city":"Heidelberg"}' http://localhost:8080/api/pos/4 # set correct POS id here and in the body
 ```
+
+
+<br><br><br><br>
+
+
+Sorry for bad formatting but I did not know how to properly format a README file
+#### Local Development & API Testing Guide
+
+This section documents the exact commands that we used to run the application locally and to test the REST API POST/GET as required in Aufgabe 3.2
+1. Start PostgreSQL using Docker - after making sure Docker Desktop is running, we then start a PostgreSQL container:
+
+```shell
+docker run -d --name campus-postgres `
+  -e POSTGRES_USER=postgres `
+  -e POSTGRES_PASSWORD=postgres `
+  -e POSTGRES_DB=postgres `
+  -p 5432:5432 postgres:17-alpine
+```
+
+To verify that the database is running we use: 
+```shell
+docker ps
+```
+
+<br>
+2. Start the application (dev profile)
+
+```shell
+$ cd application
+$ mvn spring-boot:run
+```
+
+This launches the Spring Boot backend on http://localhost:8080
+
+<br>
+3. Create a new POS entry (POST request)
+A new Point of Sales (POS) entry can be created with the following JSON structure.
+
+```shell
+$ curl.exe -X POST "http://localhost:8080/api/pos" `
+  -H "Content-Type: application/json" `
+  -d "{
+    \"name\": \"Bäckerei Kohlmann\",
+    \"description\": \"Bakery in Neuenheimer Feld\",
+    \"type\": \"BAKERY\",
+    \"campus\": \"INF\",
+    \"street\": \"Im Neuenheimer Feld\",
+    \"houseNumber\": \"370\",
+    \"postalCode\": 69120,
+    \"city\": \"Heidelberg\"
+  }"
+```
+<br>
+4. Verify the POS was stored (GET request)
+$ curl.exe "http://localhost:8080/api/pos"
+
+what we got --> 
+
+```shell
+C:\Users\soldi>curl.exe "http://localhost:8080/api/pos"
+[{"id":1,"createdAt":"2025-11-06T12:51:08.445339","updatedAt":"2025-11-06T12:51:08.445339","name":"Schmelzpunkt","description":"Great waffles","type":"CAFE","campus":"ALTSTADT","street":"Hauptstraße","houseNumber":"90","postalCode":69117,"city":"Heidelberg"},{"id":2,"createdAt":"2025-11-06T12:51:08.475767","updatedAt":"2025-11-06T12:51:08.475767","name":"Bäcker Görtz ","description":"Walking distance to lecture hall","type":"BAKERY","campus":"INF","street":"Berliner Str.","houseNumber":"43","postalCode":69120,"city":"Heidelberg"},{"id":3,"createdAt":"2025-11-06T12:51:08.486198","updatedAt":"2025-11-06T12:51:08.486198","name":"Café Botanik","description":"Outdoor seating available","type":"CAFETERIA","campus":"INF","street":"Im Neuenheimer Feld","houseNumber":"304","postalCode":69120,"city":"Heidelberg"},{"id":4,"createdAt":"2025-11-06T12:51:08.496482","updatedAt":"2025-11-06T12:51:08.496482","name":"New Vending Machine","description":"Use only in case of emergencies","type":"VENDING_MACHINE","campus":"BERGHEIM","street":"Teststraße","houseNumber":"99a","postalCode":12345,"city":"Other City"}]
+```
+
+
+This is the JSON file that we did POST to and then we did GET, we got it as a JSON file.
+
